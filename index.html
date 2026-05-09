@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agencia Invisible — Comunidad $49/mes</title>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --gold: #d4a84b;
+    --gold-light: #f0c96a;
+    --black: #0a0a0a;
+    --dark: #111111;
+    --card: #1a1a1a;
+    --text: #f0f0f0;
+    --muted: #888888;
+    --white: #ffffff;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(212,168,75,0.12) 0%, transparent 70%),
+                linear-gradient(180deg, #0a0a0a 0%, #0f0e0a 100%);
+  }
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(212,168,75,0.04) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(212,168,75,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 60%, rgba(10,10,10,1) 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 820px;
+    padding: 2rem 1.5rem;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(212,168,75,0.1);
+    border: 1px solid rgba(212,168,75,0.35);
+    color: var(--gold);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.45rem 1.2rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+  }
+  .dot { width: 7px; height: 7px; background: var(--gold); border-radius: 50%; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 5.5vw, 4.2rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    margin-bottom: 1.5rem;
+    color: var(--white);
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero p {
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: #bbb;
+    max-width: 560px;
+    margin: 0 auto 2.5rem;
+  }
+  .cta-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--gold);
+    color: #000;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 1rem 2.4rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+    letter-spacing: 0.02em;
+  }
+  .cta-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 3.5rem;
+    flex-wrap: wrap;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num { font-size: 1.9rem; font-weight: 800; color: var(--gold); display: block; }
+  .hero-stat .label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 1.5rem; }
+  .container { max-width: 1080px; margin: 0 auto; }
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+  .section-sub { font-size: 1.05rem; color: #999; max-width: 540px; }
+
+  /* ── PARA QUIÉN ── */
+  .for-who { background: var(--dark); }
+  .for-who-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  @media (max-width: 680px) { .for-who-grid { grid-template-columns: 1fr; } }
+  .for-card {
+    background: var(--card);
+    border: 1px solid #222;
+    border-radius: 14px;
+    padding: 2rem;
+  }
+  .for-card.yes { border-color: rgba(212,168,75,0.25); }
+  .for-card.no { border-color: #1f1f1f; }
+  .for-card-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+  .for-card.yes .for-card-label { color: var(--gold); }
+  .for-card.no .for-card-label { color: #555; }
+  .for-list { list-style: none; }
+  .for-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.92rem;
+    color: #ccc;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid #1f1f1f;
+  }
+  .for-list li:last-child { border-bottom: none; }
+  .for-list li .icon { flex-shrink: 0; margin-top: 0.05rem; }
+  .for-card.yes .icon { color: var(--gold); }
+  .for-card.no .icon { color: #444; }
+
+  /* ── QUÉ INCLUYE ── */
+  .includes { background: var(--black); }
+  .includes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.2rem;
+    margin-top: 3rem;
+  }
+  .include-card {
+    background: var(--card);
+    border: 1px solid #1f1f1f;
+    border-radius: 12px;
+    padding: 1.75rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .include-card:hover { border-color: rgba(212,168,75,0.3); transform: translateY(-3px); }
+  .include-icon { font-size: 1.6rem; margin-bottom: 1rem; }
+  .include-card h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .include-card p { font-size: 0.82rem; color: #777; line-height: 1.5; }
+  .include-tag {
+    display: inline-block;
+    background: rgba(212,168,75,0.08);
+    color: var(--gold);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.7rem;
+    border-radius: 100px;
+    margin-top: 0.8rem;
+  }
+
+  /* ── CASOS ── */
+  .cases { background: var(--dark); }
+  .cases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.2rem;
+    margin-top: 3rem;
+  }
+  .case-card {
+    background: var(--card);
+    border: 1px solid #1f1f1f;
+    border-radius: 14px;
+    padding: 1.75rem;
+  }
+  .case-tag {
+    display: inline-block;
+    background: rgba(212,168,75,0.1);
+    color: var(--gold);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.8rem;
+    border-radius: 100px;
+    margin-bottom: 1rem;
+  }
+  .case-card h4 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .case-card p { font-size: 0.85rem; color: #888; }
+  .case-metric {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--gold);
+    margin-top: 1rem;
+    display: block;
+  }
+  .case-metric-desc { font-size: 0.78rem; color: #666; }
+
+  /* ── FUNDADOR ── */
+  .founder { background: var(--black); }
+  .founder-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  @media (max-width: 768px) { .founder-inner { grid-template-columns: 1fr; gap: 2.5rem; } }
+  .founder-img {
+    border-radius: 16px;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 4/5;
+    background: var(--card);
+    border: 1px solid #222;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .founder-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    filter: brightness(0.85);
+  }
+  .founder-img-placeholder {
+    color: #333;
+    font-size: 0.85rem;
+    text-align: center;
+    padding: 2rem;
+  }
+  .founder-text .section-title { margin-bottom: 1rem; }
+  .founder-text p { font-size: 0.95rem; color: #aaa; margin-bottom: 1rem; }
+  .founder-highlight {
+    background: rgba(212,168,75,0.08);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.2rem;
+    font-size: 0.9rem;
+    color: #ccc;
+    font-style: italic;
+    margin-top: 1.5rem;
+  }
+
+  /* ── PRICING ── */
+  .pricing { background: var(--dark); text-align: center; }
+  .pricing-card {
+    max-width: 460px;
+    margin: 3rem auto 0;
+    background: var(--card);
+    border: 1px solid rgba(212,168,75,0.3);
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+  }
+  .pricing-top-badge {
+    background: var(--gold);
+    color: #000;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.4rem;
+    text-align: center;
+  }
+  .pricing-header {
+    background: linear-gradient(135deg, rgba(212,168,75,0.12) 0%, rgba(212,168,75,0.04) 100%);
+    padding: 2rem;
+    border-bottom: 1px solid #222;
+  }
+  .pricing-header .plan-name {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.3rem;
+    margin: 0.5rem 0;
+  }
+  .price-old {
+    font-size: 1.2rem;
+    color: #555;
+    text-decoration: line-through;
+  }
+  .price-big {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1;
+  }
+  .price-period { font-size: 1rem; color: #888; }
+  .price-note { font-size: 0.82rem; color: #666; margin-top: 0.3rem; }
+
+  .pricing-body { padding: 2rem; }
+  .pricing-features { list-style: none; text-align: left; margin-bottom: 2rem; }
+  .pricing-features li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid #1f1f1f;
+    font-size: 0.88rem;
+    color: #ccc;
+  }
+  .pricing-features li:last-child { border-bottom: none; }
+  .pricing-features li::before { content: '✓'; color: var(--gold); font-weight: 700; flex-shrink: 0; margin-top: 0.05rem; }
+  .cta-full {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    background: var(--gold);
+    color: #000;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    width: 100%;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .cta-full:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .cupos-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.8rem;
+    color: #888;
+    margin-top: 1rem;
+  }
+  .cupos-note .dot { background: #e74c3c; }
+
+  /* ── FINAL CTA ── */
+  .final-cta {
+    position: relative;
+    min-height: 55vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 50%, rgba(212,168,75,0.08) 0%, transparent 70%), var(--black);
+  }
+  .final-cta-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(212,168,75,0.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(212,168,75,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .final-cta-content {
+    position: relative;
+    z-index: 2;
+    padding: 3rem 1.5rem;
+    max-width: 580px;
+  }
+  .final-cta h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+  .final-cta p { font-size: 1rem; color: #aaa; margin-bottom: 2rem; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #070707;
+    border-top: 1px solid #141414;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+  footer p { font-size: 0.78rem; color: #444; }
+  footer a { color: var(--gold); text-decoration: none; }
+
+  /* ── STICKY MOBILE ── */
+  .sticky-cta {
+    display: none;
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: var(--gold);
+    z-index: 100;
+    padding: 0.9rem;
+    text-align: center;
+  }
+  .sticky-cta a {
+    color: #000;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  @media (max-width: 768px) {
+    .sticky-cta { display: block; }
+    section { padding: 4rem 1.2rem; }
+    body { padding-bottom: 60px; }
+  }
+
+  /* ── FADE IN ── */
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="badge"><span class="dot"></span> 30 cupos fundadores · $49/mes bloqueado para siempre</div>
+    <h1>Tu primer agente de IA<br>en un negocio real<br><span>en 30 días</span></h1>
+    <p>Sin saber programar. Sin contratar técnicos. Con el mismo stack que ya corre en negocios de LATAM.</p>
+    <a href="#pricing" class="cta-primary">Entrar como fundador — $49/mes</a>
+    <div class="hero-stats">
+      <div class="hero-stat"><span class="num">30</span><span class="label">Cupos fundadores</span></div>
+      <div class="hero-stat"><span class="num">8</span><span class="label">Módulos</span></div>
+      <div class="hero-stat"><span class="num">2x</span><span class="label">En vivo por semana</span></div>
+      <div class="hero-stat"><span class="num">$49</span><span class="label">Precio fundador</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PARA QUIÉN ── -->
+<section class="for-who">
+  <div class="container">
+    <span class="section-label fade-in">Para quién es</span>
+    <h2 class="section-title fade-in">Esto es para ti si ya<br>estás listo para actuar</h2>
+    <div class="for-who-grid">
+      <div class="for-card yes fade-in">
+        <div class="for-card-label">Es para ti si...</div>
+        <ul class="for-list">
+          <li><span class="icon">→</span> Tienes audiencia en Instagram, TikTok o YouTube y quieres una nueva línea de ingresos</li>
+          <li><span class="icon">→</span> Tienes un negocio y quieres automatizar ventas sin contratar a nadie</li>
+          <li><span class="icon">→</span> Quieres vender agentes de IA como servicio pero no sabes por dónde empezar</li>
+          <li><span class="icon">→</span> Buscas una comunidad donde la gente muestre resultados reales, no teoría</li>
+        </ul>
+      </div>
+      <div class="for-card no fade-in">
+        <div class="for-card-label">No es para ti si...</div>
+        <ul class="for-list">
+          <li><span class="icon">✕</span> Buscas un curso de teoría sobre IA que nunca vas a aplicar</li>
+          <li><span class="icon">✕</span> Quieres que alguien lo haga todo por ti sin aprender nada</li>
+          <li><span class="icon">✕</span> No tienes acceso a ningún negocio real donde probar lo que aprendes</li>
+          <li><span class="icon">✕</span> Prefieres esperar a "estar listo" antes de empezar</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── QUÉ INCLUYE ── -->
+<section class="includes">
+  <div class="container">
+    <span class="section-label fade-in">Qué incluye</span>
+    <h2 class="section-title fade-in">Todo lo que necesitas<br>para construir y vender</h2>
+    <p class="section-sub fade-in">No es un curso. Es la comunidad donde construyes agentes reales con gente que ya lo está haciendo.</p>
+    <div class="includes-grid">
+      <div class="include-card fade-in">
+        <div class="include-icon">⚙️</div>
+        <h4>8 módulos progresivos</h4>
+        <p>Desde tu primer agente en WhatsApp hasta escalar a 3 clientes con retainer mensual.</p>
+        <span class="include-tag">Sin código</span>
+      </div>
+      <div class="include-card fade-in">
+        <div class="include-icon">🔧</div>
+        <h4>Clínica de agentes — martes</h4>
+        <p>Traes tu agente roto o a medias. Lo resolvemos en grupo en vivo. El aprendizaje más denso de la semana.</p>
+        <span class="include-tag">En vivo</span>
+      </div>
+      <div class="include-card fade-in">
+        <div class="include-icon">📊</div>
+        <h4>Caso de la semana — jueves</h4>
+        <p>Un miembro presenta su agente funcionando en un negocio real, con números. Sin teoría.</p>
+        <span class="include-tag">En vivo</span>
+      </div>
+      <div class="include-card fade-in">
+        <div class="include-icon">🗂️</div>
+        <h4>Repositorio privado</h4>
+        <p>Flujos, prompts y plantillas que ya están corriendo en clientes reales. Los copias, adaptas e instalas.</p>
+        <span class="include-tag">Actualizado</span>
+      </div>
+      <div class="include-card fade-in">
+        <div class="include-icon">🤝</div>
+        <h4>Comunidad activa</h4>
+        <p>Victorias, ayuda técnica, recursos y una red de personas construyendo lo mismo que tú.</p>
+        <span class="include-tag">Privada</span>
+      </div>
+      <div class="include-card fade-in">
+        <div class="include-icon">🔒</div>
+        <h4>Precio bloqueado para siempre</h4>
+        <p>Los fundadores entran a $49/mes y ese precio nunca sube, sin importar lo que valga después.</p>
+        <span class="include-tag">Fundadores</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CASOS REALES ── -->
+<section class="cases">
+  <div class="container">
+    <span class="section-label fade-in">Stack probado</span>
+    <h2 class="section-title fade-in">El mismo stack que enseñamos<br>ya corre en negocios reales</h2>
+    <p class="section-sub fade-in">No enseñamos lo que leímos. Enseñamos lo que instalamos.</p>
+    <div class="cases-grid">
+      <div class="case-card fade-in">
+        <span class="case-tag">WhatsApp · Ventas directas</span>
+        <h4>Agente de ventas para empresa de iluminación</h4>
+        <p>Responde consultas, califica leads y agenda citas sin intervención humana. Stack: Genelypse IA + GHL.</p>
+        <span class="case-metric">24/7</span>
+        <div class="case-metric-desc">Respuesta automática sin perder un lead</div>
+      </div>
+      <div class="case-card fade-in">
+        <span class="case-tag">Instagram DM · Captación</span>
+        <h4>Agente para clínica dental en Colombia</h4>
+        <p>Recibe leads de anuncios Meta, califica pacientes, ancla precios y solicita fotos para cotización.</p>
+        <span class="case-metric">0 → 15</span>
+        <div class="case-metric-desc">Prospectos activos en primer mes</div>
+      </div>
+      <div class="case-card fade-in">
+        <span class="case-tag">Social Selling · USA</span>
+        <h4>Sistema de 8 agentes para médicos hispanos</h4>
+        <p>Prospección, calificación y seguimiento automatizados para clínicas médicas en el mercado hispano de USA.</p>
+        <span class="case-metric">$3,500</span>
+        <div class="case-metric-desc">Retainer mensual por cliente</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FUNDADOR ── -->
+<section class="founder">
+  <div class="container">
+    <div class="founder-inner">
+      <div class="founder-img fade-in">
+        <div class="founder-img-placeholder">Foto de JP</div>
+      </div>
+      <div class="founder-text fade-in">
+        <span class="section-label">El instructor</span>
+        <h2 class="section-title">Juan Pablo Mesa</h2>
+        <p>Especialista en sistemas de automatización con IA aplicados a negocios reales en LATAM y USA. Ha construido agentes que corren hoy en clínicas dentales, empresas de iluminación y sistemas de prospección para el mercado médico hispano.</p>
+        <p>Agencia Invisible nació de un grupo de 5 personas que aprendieron este stack juntos y lo convirtieron en un modelo de negocio. La comunidad es la versión abierta de ese proceso.</p>
+        <div class="founder-highlight">
+          "No enseño lo que leí. Enseño lo que instalé la semana pasada en un cliente real."
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRICING ── -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <span class="section-label fade-in" style="display:block">Precio fundadores</span>
+    <h2 class="section-title fade-in">30 cupos al precio de entrada.<br><span style="color:var(--gold)">Bloqueado para siempre.</span></h2>
+    <p class="section-sub fade-in" style="margin: 0 auto">Cuando los 30 cupos se llenen, el precio sube a $99/mes y no baja. El precio fundador es vitalicio.</p>
+    <div class="pricing-card fade-in">
+      <div class="pricing-top-badge">Precio fundador — solo 30 cupos</div>
+      <div class="pricing-header">
+        <div class="plan-name">Agencia Invisible — Comunidad</div>
+        <div class="price-row">
+          <span class="price-old">$99</span>
+          <span class="price-big">$49</span>
+          <span class="price-period">/mes</span>
+        </div>
+        <div class="price-note">Precio bloqueado de por vida al entrar esta semana</div>
+      </div>
+      <div class="pricing-body">
+        <ul class="pricing-features">
+          <li>8 módulos progresivos (WhatsApp → escalar a 3 clientes)</li>
+          <li>Clínica de agentes en vivo — cada martes</li>
+          <li>Caso de la semana con números reales — cada jueves</li>
+          <li>Repositorio privado de flujos, prompts y plantillas</li>
+          <li>Comunidad activa en Skool</li>
+          <li>Precio bloqueado a $49/mes para siempre</li>
+        </ul>
+        <a href="LINK-SKOOL-AQUI" class="cta-full" target="_blank">
+          Entrar como fundador — $49/mes →
+        </a>
+        <div class="cupos-note">
+          <span class="dot"></span>
+          30 cupos disponibles · Al llenarse sube a $99/mes
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FINAL CTA ── -->
+<section class="final-cta">
+  <div class="final-cta-grid"></div>
+  <div class="final-cta-content">
+    <h2>El momento para entrar<br>es <span style="color:var(--gold)">ahora.</span></h2>
+    <p>30 cupos. Precio bloqueado para siempre. Cuando se llenen, sube a $99 y no vuelve a bajar.</p>
+    <a href="LINK-SKOOL-AQUI" class="cta-primary" target="_blank">Entrar como fundador — $49/mes</a>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p>© 2026 Agencia Invisible · Juan Pablo Mesa · <a href="https://wa.me/573158313357">Contacto por WhatsApp</a></p>
+</footer>
+
+<!-- ── STICKY MOBILE ── -->
+<div class="sticky-cta">
+  <a href="LINK-SKOOL-AQUI" target="_blank">Entrar como fundador — $49/mes →</a>
+</div>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
